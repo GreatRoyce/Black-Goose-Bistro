@@ -1,0 +1,713 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Black Goose Bistro</title>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <style>
+      /* CSS Custom Properties for consistent theming */
+      :root {
+        --primary-color: #d1633c;
+        --primary-dark: #b84c27;
+        --secondary-color: #f9f1e8;
+        --background-color: #fef9f3;
+        --text-color: #333;
+        --white: #ffffff;
+        --shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        --transition: all 0.3s ease;
+        --border-radius: 10px;
+        --container-padding: 1rem;
+      }
+
+      /* Reset and Base Styles */
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        background-color: var(--background-color);
+        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+        color: var(--text-color);
+        line-height: 1.6;
+        overflow-x: hidden;
+      }
+
+      /* Typography Scale for Responsiveness */
+      h1 {
+        font-size: clamp(2rem, 5vw, 3.5rem);
+      }
+
+      h2 {
+        font-size: clamp(1.5rem, 4vw, 2.5rem);
+      }
+
+      h3 {
+        font-size: clamp(1.25rem, 3vw, 1.8rem);
+      }
+
+      p, li, a, button, select {
+        font-size: clamp(0.9rem, 2.5vw, 1.1rem);
+      }
+
+      /* Header & Navigation */
+      header {
+        background: linear-gradient(135deg, var(--primary-color) 0%, var(--primary-dark) 100%);
+        padding: 1rem 0;
+        box-shadow: var(--shadow);
+        position: sticky;
+        top: 0;
+        z-index: 1000;
+      }
+
+      .container {
+        width: 90%;
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 0 var(--container-padding);
+      }
+
+      nav {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+
+      /* .logo {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        color: var(--white);
+        font-weight: bold;
+        font-size: clamp(1.2rem, 4vw, 1.5rem);
+      } */
+
+      .logo i {
+        font-size: clamp(1.5rem, 4vw, 1.8rem);
+      }
+
+      /* Mobile-First Navigation */
+      .nav-menu {
+        display: flex;
+        list-style-type: none;
+        gap: 1rem;
+      }
+
+      .nav-link {
+        text-decoration: none;
+        color: var(--white);
+        font-weight: 500;
+        transition: var(--transition);
+        padding: 0.5rem 0.8rem;
+        border-radius: 4px;
+        white-space: nowrap;
+      }
+
+      .nav-link:hover,
+      .nav-link:focus {
+        background-color: rgba(255, 255, 255, 0.2);
+        transform: translateY(-2px);
+      }
+
+      /* Mobile Menu Toggle */
+      .menu-toggle {
+        display: none;
+        flex-direction: column;
+        justify-content: space-between;
+        width: 30px;
+        height: 21px;
+        background: transparent;
+        border: none;
+        cursor: pointer;
+        padding: 0;
+      }
+
+      .menu-toggle span {
+        display: block;
+        height: 3px;
+        width: 100%;
+        background-color: var(--white);
+        border-radius: 3px;
+        transition: var(--transition);
+      }
+
+      /* Hero Section */
+      .hero {
+        background: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)),
+          url("https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80");
+        background-size: cover;
+        background-position: center;
+        min-height: 60vh;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        text-align: center;
+        color: var(--white);
+        padding: 2rem var(--container-padding);
+      }
+
+      .hero-content {
+        max-width: 800px;
+      }
+
+      .hero h1 {
+        margin-bottom: 1rem;
+        text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.5);
+        line-height: 1.2;
+      }
+
+      .hero p {
+        font-size: clamp(1rem, 3vw, 1.2rem);
+        max-width: 600px;
+        margin: 0 auto 2rem;
+      }
+
+      .btn {
+        display: inline-block;
+        background-color: var(--primary-color);
+        color: var(--white);
+        padding: 0.8rem 1.5rem;
+        border-radius: 30px;
+        font-weight: bold;
+        transition: var(--transition);
+        border: none;
+        cursor: pointer;
+        text-decoration: none;
+      }
+
+      .btn:hover,
+      .btn:focus {
+        background-color: var(--primary-dark);
+        transform: translateY(-3px);
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+      }
+
+      /* Main Content */
+      main {
+        padding: 3rem 0;
+      }
+
+      .content-section {
+        background-color: var(--white);
+        border-radius: var(--border-radius);
+        padding: clamp(1.5rem, 5vw, 3rem);
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        margin-bottom: 2rem;
+      }
+
+      .restaurant-img {
+        width: 100%;
+        max-width: 400px;
+        display: block;
+        margin: 0 auto 2rem;
+        border-radius: var(--border-radius);
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+      }
+
+      h1, h2 {
+        color: var(--primary-color);
+        margin-bottom: 1.5rem;
+      }
+
+      h1 {
+        text-align: center;
+      }
+
+      h2 {
+        border-bottom: 2px solid #f0e6d6;
+        padding-bottom: 0.5rem;
+        margin-top: 2rem;
+      }
+
+      p {
+        margin-bottom: 1.2rem;
+      }
+
+      /* Features Grid */
+      .features {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 2rem;
+        margin-top: 3rem;
+      }
+
+      .feature-card {
+        background-color: var(--white);
+        border-radius: var(--border-radius);
+        padding: 2rem;
+        text-align: center;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        transition: var(--transition);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+      }
+
+      .feature-card:hover {
+        transform: translateY(-10px);
+      }
+
+      .feature-card i {
+        font-size: 2.5rem;
+        color: var(--primary-color);
+        margin-bottom: 1rem;
+      }
+
+      .feature-card h3 {
+        margin-bottom: 1rem;
+        color: var(--text-color);
+      }
+
+      option {
+        color: var(--text-color);
+        border-radius: 20px;
+        color: var(--primary-dark);
+
+      }
+
+     
+      /* Menu Suggestion */
+      .menu-suggestion {
+        background-color: var(--secondary-color);
+        padding: clamp(2rem, 4vw, 3rem);
+        border-radius: var(--border-radius);
+        margin: 2rem 0;
+        text-align: center;
+        border-radius: 23px;
+        border: 2px solid rgb(194, 121, 27);
+      
+      }
+
+      .menu-suggestion-content {
+        align-items: center;
+        gap: 1rem;
+        border-radius: 10px;
+      }
+
+      select {
+        padding: 0.8rem 1.5rem;
+        border-radius: 30px;
+        border: 2px solid var(--primary-color);
+        background-color: var(--white);
+        cursor: pointer;
+        width: 100%;
+        max-width: 300px;
+      }
+
+      /* Footer */
+      footer {
+        background-color: #333;
+        color: var(--white);
+        padding: 3rem 0;
+      }
+
+      .footer-content {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 2rem;
+        margin-bottom: 2rem;
+      }
+
+      .footer-section h3 {
+        color: var(--primary-color);
+        margin-bottom: 1.5rem;
+      }
+
+      .social-icons {
+        display: flex;
+        justify-content: center;
+        gap: 1rem;
+        margin-top: 1rem;
+      }
+
+      .social-icons a {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 40px;
+        height: 40px;
+        background-color: var(--primary-color);
+        border-radius: 50%;
+        transition: var(--transition);
+      }
+
+      .social-icons a:hover,
+      .social-icons a:focus {
+        background-color: var(--primary-dark);
+        transform: translateY(-3px);
+      }
+
+      .copyright {
+        padding-top: 2rem;
+        border-top: 1px solid #555;
+        font-size: 0.9rem;
+        text-align: center;
+      }
+
+      /* Responsive Design - Mobile First Approach */
+      /* Small devices (phones, 600px and down) */
+      @media (max-width: 600px) {
+        :root {
+          --container-padding: 0.5rem;
+        }
+        
+        .menu-toggle {
+          display: flex;
+        }
+        
+        .nav-menu {
+          position: fixed;
+          top: 70px;
+          right: -100%;
+          flex-direction: column;
+          background-color: var(--primary-dark);
+          width: 80%;
+          max-width: 300px;
+          height: calc(100vh - 70px);
+          transition: var(--transition);
+          padding: 2rem;
+          box-shadow: -5px 0 15px rgba(0, 0, 0, 0.1);
+          z-index: 999;
+        }
+        
+        .nav-menu.active {
+          right: 0;
+        }
+        
+        .nav-link {
+          padding: 1rem;
+          border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+          width: 100%;
+          text-align: center;
+        }
+        
+        .hero {
+          min-height: 50vh;
+        }
+        
+        .features {
+          grid-template-columns: 1fr;
+          gap: 1.5rem;
+        }
+        
+        .feature-card {
+          padding: 1.5rem;
+        }
+        
+        .menu-suggestion-content {
+          flex-direction: column;
+        }
+        
+        .footer-content {
+          grid-template-columns: 1fr;
+          text-align: center;
+        }
+      }
+
+      /* Medium devices (tablets, 601px to 900px) */
+      @media (min-width: 601px) and (max-width: 900px) {
+        .nav-menu {
+          gap: 0.5rem;
+        }
+        
+        .nav-link {
+          padding: 0.5rem;
+        }
+        
+        .features {
+          grid-template-columns: repeat(2, 1fr);
+        }
+        
+        .menu-suggestion-content {
+          flex-direction: row;
+          justify-content: center;
+          align-items: center;
+        }
+      }
+
+      /* Large devices (desktops, 901px and up) */
+      @media (min-width: 901px) {
+        .menu-suggestion-content {
+          flex-direction: row;
+          justify-content: center;
+          align-items: center;
+        }
+      }
+
+      /* Accessibility Improvements */
+      .sr-only {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        padding: 0;
+        margin: -1px;
+        overflow: hidden;
+        clip: rect(0, 0, 0, 0);
+        white-space: nowrap;
+        border: 0;
+      }
+
+      /* Focus styles for better accessibility */
+      a:focus,
+      button:focus,
+      select:focus {
+        outline: 2px solid var(--primary-color);
+        outline-offset: 2px;
+      }
+
+      /* Loading state for images */
+      img {
+        max-width: 100%;
+        height: auto;
+        display: block;
+      }
+
+      /* Animation for menu toggle */
+      .menu-toggle.active span:nth-child(1) {
+        transform: translateY(9px) rotate(45deg);
+      }
+
+      .menu-toggle.active span:nth-child(2) {
+        opacity: 0;
+      }
+
+      .menu-toggle.active span:nth-child(3) {
+        transform: translateY(-9px) rotate(-45deg);
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="container">
+        <nav>
+          <div class="logo">
+            <i class="fas fa-utensils"></i>
+            <span>Black Goose Bistro</span>
+          </div>
+          
+          <button class="menu-toggle" aria-label="Toggle navigation menu" aria-expanded="false">
+            <span></span>
+            <span></span>
+            <span></span>
+          </button>
+          
+          <ul class="nav-menu">
+            <li><a href="./index.html" class="nav-link">Home</a></li>
+            <li><a href="./menu.html" class="nav-link">Menu</a></li>
+            <li><a href="./catering.html" class="nav-link">Catering</a></li>
+            <li><a href="./about.html" class="nav-link">About</a></li>
+            <li><a href="./contact.html" class="nav-link">Contact</a></li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <div class="hero">
+      <div class="hero-content">
+        <h1>Black Goose Bistro</h1>
+        <p>
+          Experience the finest casual dining with fresh, seasonal ingredients in
+          a hip atmosphere
+        </p>
+        <a href="./menu.html" class="btn">View Our Menu</a>
+      </div>
+    </div>
+
+    <main class="container">
+      <div class="content-section">
+        <!-- <img
+          src="./assets/blackgoose.png"
+          alt="Black Goose Bistro logo"
+          class="restaurant-img"
+        /> -->
+
+        <div class="menu-suggestion ">
+          <div class="menu-suggestion-content">
+            <p id="greeting"></p>
+            <p>We recommend trying our:</p>
+            <select name="menu-suggestion" id="menusuggest" aria-label="Menu suggestions" style="padding-right: 20px;">
+              <option value="seasonal">Seasonal Special</option>
+              <option value="chef">Chef's Recommendation</option>
+              <option value="vegetarian">Vegetarian Delight</option>
+              <option value="seafood">Fresh Seafood</option>
+            </select>
+          </div>
+        </div>
+
+        <h2>The Restaurant</h2>
+        <p>
+          The Black Goose Bistro offers casual lunch and dinner fare in a hip
+          atmosphere. The menu changes regularly to highlight the freshest
+          ingredients.
+        </p>
+        <p>
+          Our chefs create innovative dishes that blend traditional techniques
+          with modern flavors, ensuring a memorable dining experience for every
+          guest.
+        </p>
+
+        <h2>Catering Services</h2>
+        <p>
+          You have fun... we'll do the cooking. Black Goose catering can handle
+          events from snacks for bridge club to elegant corporate fundraisers.
+        </p>
+        <p>
+          Our catering team works closely with you to create customized menus
+          that perfectly match your event's theme and dietary requirements.
+        </p>
+
+        <h2>Location and Hours</h2>
+        <p>Seekonkm, Massachusetts</p>
+        <p>Monday through Thursday 11am to 9pm</p>
+        <p>Friday and Saturday 11am to midnight</p>
+        <p>Sunday 12pm to 8pm</p>
+
+        <div class="features">
+          <div class="feature-card">
+            <i class="fas fa-leaf" aria-hidden="true"></i>
+            <h3>Fresh Ingredients</h3>
+            <p>We source locally and prioritize seasonal, organic produce.</p>
+          </div>
+          <div class="feature-card">
+            <i class="fas fa-wine-glass-alt" aria-hidden="true"></i>
+            <h3>Curated Wine List</h3>
+            <p>Carefully selected wines to complement our dishes perfectly.</p>
+          </div>
+          <div class="feature-card">
+            <i class="fas fa-users" aria-hidden="true"></i>
+            <h3>Private Events</h3>
+            <p>Host your special events in our elegant private dining room.</p>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <footer>
+      <div class="container">
+        <div class="footer-content">
+          <div class="footer-section">
+            <h3>Contact Us</h3>
+            <p>123 Main Street</p>
+            <p>Seekonkm, MA 12345</p>
+            <p>(555) 123-4567</p>
+            <p>info@blackgoosebistro.com</p>
+          </div>
+          <div class="footer-section">
+            <h3>Hours</h3>
+            <p>Mon-Thu: 11am-9pm</p>
+            <p>Fri-Sat: 11am-12am</p>
+            <p>Sunday: 12pm-8pm</p>
+          </div>
+          <div class="footer-section">
+            <h3>Follow Us</h3>
+            <div class="social-icons">
+              <a href="#" aria-label="Visit our Facebook page"><i class="fab fa-facebook-f"></i></a>
+              <a href="#" aria-label="Visit our Instagram page"><i class="fab fa-instagram"></i></a>
+              <a href="#" aria-label="Visit our Twitter page"><i class="fab fa-twitter"></i></a>
+            </div>
+          </div>
+        </div>
+        <div class="copyright">
+          <p>&copy; 2023 Black Goose Bistro. All rights reserved.</p>
+        </div>
+      </div>
+    </footer>
+
+    <script>
+      // Mobile menu toggle functionality
+      const menuToggle = document.querySelector('.menu-toggle');
+      const navMenu = document.querySelector('.nav-menu');
+      
+      menuToggle.addEventListener('click', function() {
+        this.classList.toggle('active');
+        navMenu.classList.toggle('active');
+        this.setAttribute('aria-expanded', this.classList.contains('active'));
+      });
+      
+      // Close mobile menu when clicking on a link
+      document.querySelectorAll('.nav-link').forEach(link => {
+        link.addEventListener('click', () => {
+          menuToggle.classList.remove('active');
+          navMenu.classList.remove('active');
+          menuToggle.setAttribute('aria-expanded', 'false');
+        });
+      });
+      
+      // Dynamic greeting based on time of day
+      const greetingElement = document.getElementById("greeting");
+      const currentHour = new Date().getHours();
+
+      let greeting;
+      if (currentHour < 12) {
+        greeting = "Good morning!";
+      } else if (currentHour < 18) {
+        greeting = "Good afternoon!";
+      } else {
+        greeting = "Good evening!";
+      }
+
+      greetingElement.textContent = greeting;
+
+      // Menu suggestion functionality
+      const menuSelect = document.getElementById("menusuggest");
+
+      menuSelect.addEventListener("change", function () {
+        const selectedOption = this.value;
+        let suggestion;
+
+        switch (selectedOption) {
+          case "seasonal":
+            suggestion =
+              "Try our Autumn Harvest Salad with roasted squash and pomegranate!";
+            break;
+          case "chef":
+            suggestion =
+              "Our Chef recommends the Braised Short Rib with garlic mashed potatoes!";
+            break;
+          case "vegetarian":
+            suggestion = "The Wild Mushroom Risotto is a vegetarian favorite!";
+            break;
+          case "seafood":
+            suggestion =
+              "Don't miss our Pan-Seared Salmon with lemon butter sauce!";
+            break;
+          default:
+            suggestion = "Everything on our menu is delicious!";
+        }
+
+        // Create a more accessible notification
+        const notification = document.createElement('div');
+        notification.textContent = suggestion;
+        notification.style.cssText = `
+          position: fixed;
+          top: 20px;
+          right: 20px;
+          background: var(--primary-color);
+          color: white;
+          padding: 1rem;
+          border-radius: 5px;
+          box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+          z-index: 1000;
+          max-width: 300px;
+        `;
+        
+        document.body.appendChild(notification);
+        
+        // Remove notification after 3 seconds
+        setTimeout(() => {
+          notification.remove();
+        }, 3000);
+      });
+    </script>
+  </body>
+</html>
